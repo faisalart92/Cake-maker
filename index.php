@@ -133,4 +133,40 @@ body:has(.cake) .cake{filter:drop-shadow(0 15px 20px #ff79b855)}
 })();
 </script>
 
+
+<style id="premium-polish">
+/* Premium UI refinement for both the creator and shared birthday page */
+:root{--rose:#ff8fc5;--champagne:#ffe4ad;--lavender:#c8a9ff}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background-color:#10091d;background-image:radial-gradient(ellipse at 12% 12%,#71408b66 0,transparent 34%),radial-gradient(ellipse at 88% 78%,#a33d7660 0,transparent 32%),linear-gradient(145deg,#10091d,#21122f 55%,#10091d)}
+.wrap{position:relative;z-index:1;width:min(780px,92%);padding-top:clamp(24px,7vh,64px)}
+.panel{border:1px solid #ffffff26;background:linear-gradient(145deg,#ffffff14,#ffffff08);box-shadow:0 30px 90px #05020c99, inset 0 1px 0 #ffffff1b;border-radius:30px}
+body:has(form) .panel{padding:clamp(24px,6vw,54px);overflow:hidden;position:relative}
+body:has(form) .panel:before{content:"";position:absolute;width:230px;height:230px;right:-115px;top:-125px;border-radius:50%;background:#ff8fc526;filter:blur(18px);pointer-events:none}
+body:has(form) .eyebrow{display:flex;align-items:center;justify-content:center;gap:10px;letter-spacing:3px;font-size:10px}
+body:has(form) .eyebrow:before,body:has(form) .eyebrow:after{content:"";width:24px;height:1px;background:linear-gradient(90deg,transparent,var(--champagne))}
+body:has(form) .eyebrow:after{transform:rotate(180deg)}
+body:has(form) .title{font-family:Georgia,serif;font-weight:500;letter-spacing:-2px;font-size:clamp(44px,9vw,76px);background:linear-gradient(110deg,#fff 15%,#ffd9ed 52%,#ffe5aa 90%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;margin:18px 0 12px}
+body:has(form) .sub{font-size:14px;color:#d9cbe6;max-width:490px;margin-bottom:34px}
+.field{margin:22px 0}
+.field label{font-size:12px;letter-spacing:.35px;color:#f8e9f4}
+.field input,.field textarea{background:#0e0819a8;border:1px solid #ffffff24;border-radius:15px;padding:16px 17px;color:#fff;font-size:14px;transition:border-color .2s,box-shadow .2s,background .2s}
+.field input:focus,.field textarea:focus{border-color:#ff9bc9;box-shadow:0 0 0 4px #ff8fc51c;background:#120a20}
+.field input[type=file]{padding:12px;color:#d7c5e5}
+.field input[type=file]::file-selector-button{border:0;border-radius:9px;padding:9px 13px;margin-right:12px;background:#392348;color:#ffe2f1;font-weight:650}
+.submit{margin-top:8px;padding:17px 20px;border-radius:15px;background:linear-gradient(105deg,#ff9dcc,#ffe3a8);font-size:14px;letter-spacing:.2px;box-shadow:0 12px 35px #e66ba844;transition:transform .2s,box-shadow .2s}
+.submit:hover{transform:translateY(-2px);box-shadow:0 16px 42px #e66ba866}
+.note{font-size:11px;color:#bba9cb}
+.footer{letter-spacing:.5px;opacity:.8}
+body:has(.cake) .wrap{width:min(850px,92%);padding-top:clamp(18px,5vh,48px)}
+body:has(.cake) .panel{padding:clamp(26px,6vw,58px);border-radius:32px}
+body:has(.cake) .eyebrow{letter-spacing:3px}
+body:has(.cake) .title{font-family:Georgia,serif;font-weight:500;letter-spacing:-1.5px;line-height:1.08;background:linear-gradient(110deg,#fff 10%,#ffd5ec 52%,#ffe5aa 95%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+body:has(.cake) .photo{width:min(330px,82%);max-height:360px;border-radius:26px;border:1px solid #ffe2f0a8;box-shadow:0 18px 60px #05020c88,0 0 35px #ff8fc522}
+body:has(.cake) .wish{font-family:Georgia,serif;font-weight:400;color:#fff0f7;text-shadow:0 2px 18px #ff8fc522}
+body:has(.cake) .cake{transform:scale(1.08);margin-top:52px;margin-bottom:30px}
+body:has(.cake) .stars{letter-spacing:12px;color:#ffe1a3}
+@media(max-width:520px){.wrap{width:92%;padding-bottom:34px}body:has(.cake) .panel{border-radius:24px}body:has(.cake) .cake{transform:scale(.94);margin-top:38px;margin-bottom:20px}body:has(form) .title{letter-spacing:-1.4px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+
 </body></html>
