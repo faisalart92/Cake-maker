@@ -1,31 +1,28 @@
-# FAISAL CAKE MAKER
+# Birthday Surprise Premium
 
-Pink-themed customer cake designer for Android and mobile browsers.
+A PHP short-link birthday greeting website for shared hosting such as InfinityFree. The creator enters a name, message and optional photo; the site stores the details in a JSON file and creates a compact link like `https://your-domain.example/?id=abcd1234`.
 
-## Customer features
-- Live preview of round, heart, square and tall cakes
-- Cake size selector from 1 to 10 pounds
-- Eight cake colours and six writing colours
-- Add a name and a custom message to the cake
-- Elegant script, classic and modern text styles
-- Sprinkles, flowers, berries, pearls, candles and minimal decoration
-- Save a PNG design image; on Android 10 and newer it is saved to Pictures/Faisal Cake Maker, with clear success/failure feedback
-- Reset the design at any time
+## Features
+- Premium dark purple, pink and gold birthday design
+- Short unique share links; no database required
+- Optional JPG, PNG or WEBP photo upload (5 MB maximum)
+- Floating balloons, hearts, stars and animated fireworks start as soon as the birthday link opens
+- Attempts to play an original birthday melody automatically, without adding a sound button
+- Responsive mobile layout
 
-## Product scope
-This is a customer-only design tool. It has no admin panel, AI service, account, payment gateway, price list or online ordering. The designer works offline after installation.
+## Important audio note
+Modern browsers may block sound that starts without a user gesture. The page attempts audio playback on load; if the browser blocks autoplay, animations still run but sound may remain silent. A website cannot reliably override this browser restriction.
 
-## Preview in Acode
-1. Open `index.html` from this repository in Acode.
-2. Preview it in a browser.
-3. Change the cake style and options; use **Save Cake Picture** to download the PNG.
+## Deploy to InfinityFree
+1. Upload the repository files into your domain's web root (usually `htdocs`).
+2. Extract while preserving folders. `index.php` and `create.php` must be directly in the web root.
+3. Ensure `data/` and `uploads/` folders exist and are writable by PHP (usually permissions 755; use your host's recommended permissions).
+4. Open your domain and create a test birthday link.
 
-## Build Android APK with GitHub Actions
-A push to the `main` branch starts the workflow in `.github/workflows/build-apk.yml`.
-1. Open the repository's **Actions** tab.
-2. Select **Build FAISAL CAKE MAKER APK** and open the newest run.
-3. Wait for the build to finish successfully.
-4. Download the `FAISAL-CAKE-MAKER-APK` artifact ZIP.
-5. Extract it and install `app-debug.apk` on your Android phone.
+No MySQL database or build step is required. PHP must support `json`, file uploads and `mbstring`.
 
-The workflow creates a debug APK for testing. This is not a Play Store-signed release. Build success must be confirmed in the Actions tab; source upload alone does not mean an APK has been built.
+## Security
+- Uploaded images are checked by MIME and size and are renamed randomly.
+- JSON records are blocked from direct web access by `data/.htaccess`.
+- PHP execution is blocked inside `uploads/`.
+- Use HTTPS on the live domain.
