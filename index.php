@@ -59,4 +59,79 @@ if ($id !== '' && !$birthday) { http_response_code(404); }
 </form><p class="note">Your unique short link is created instantly. No account or database setup needed.</p>
 </main><div class="footer">Birthday Surprise Maker</div></div>
 <?php endif; ?>
+
+<style>
+/* Premium celebration layer */
+body:has(.cake)::before{content:"";position:fixed;inset:-30%;pointer-events:none;z-index:0;background:conic-gradient(from 0deg,transparent,#ff79b81c,transparent,#ffd98a18,transparent);filter:blur(55px);animation:celebrateAura 18s linear infinite}
+body:has(.cake) .panel{position:relative;z-index:1;overflow:hidden}
+body:has(.cake) .panel:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(120deg,transparent 20%,#ffffff0a 45%,transparent 70%);background-size:220% 100%;animation:panelShine 7s ease-in-out infinite}
+@keyframes celebrateAura{to{transform:rotate(360deg)}}@keyframes panelShine{0%,100%{background-position:150% 0}50%{background-position:-100% 0}}
+.confetti-piece{position:fixed;top:-20px;width:8px;height:13px;z-index:9;pointer-events:none;animation:confettiFall var(--duration) linear forwards;transform:rotate(var(--rotate));border-radius:2px}
+@keyframes confettiFall{to{transform:translate3d(var(--drift),110vh,0) rotate(900deg);opacity:.1}}
+.firework-ring{position:fixed;z-index:8;pointer-events:none;width:8px;height:8px;border:2px solid var(--ring);border-radius:50%;transform:translate(-50%,-50%);animation:ringPop 1.25s ease-out forwards}
+@keyframes ringPop{to{width:180px;height:180px;opacity:0;border-width:1px}}
+body:has(.cake) .title{animation:titlePulse 3s ease-in-out infinite alternate}
+@keyframes titlePulse{to{text-shadow:0 0 18px #ff79b8,0 0 42px #ffd98a88}}
+body:has(.cake) .cake{filter:drop-shadow(0 15px 20px #ff79b855)}
+</style>
+<script>
+(function(){
+ if(!document.querySelector('.cake')) return;
+ const colors=['#ff79b8','#ffd98a','#9de8ff','#c8a5ff','#ffffff'];
+ function confetti(){
+   for(let i=0;i<34;i++){
+     const p=document.createElement('i');p.className='confetti-piece';
+     p.style.left=Math.random()*100+'vw';p.style.background=colors[Math.floor(Math.random()*colors.length)];
+     p.style.setProperty('--duration',(4+Math.random()*5)+'s');
+     p.style.setProperty('--drift',((Math.random()-.5)*180)+'px');
+     p.style.setProperty('--rotate',(Math.random()*360)+'deg');
+     document.body.appendChild(p);setTimeout(()=>p.remove(),9500);
+   }
+ }
+ function ring(){
+   const r=document.createElement('i');r.className='firework-ring';
+   r.style.left=(12+Math.random()*76)+'vw';r.style.top=(12+Math.random()*52)+'vh';
+   r.style.setProperty('--ring',colors[Math.floor(Math.random()*colors.length)]);
+   document.body.appendChild(r);setTimeout(()=>r.remove(),1400);
+ }
+ confetti();setInterval(confetti,2600);setInterval(ring,1250);
+ // Original synthesized birthday fanfare. Autoplay is attempted on page load;
+ // browser policy may keep it silent until the visitor interacts with the page.
+ let audioStarted=false;
+ function startBirthdayMusic(){
+   if(audioStarted) return;
+   const AudioCtx=window.AudioContext||window.webkitAudioContext;
+   if(!AudioCtx) return;
+   const ctx=new AudioCtx();
+   const melody=[523.25,659.25,783.99,659.25,698.46,783.99,880,783.99,659.25,587.33,523.25,587.33,659.25,523.25];
+   const bass=[130.81,164.81,196,164.81,146.83,174.61,196,174.61];
+   function phrase(){
+     if(ctx.state!=='running') return;
+     let t=ctx.currentTime+.08;
+     melody.forEach((hz,i)=>{
+       const osc=ctx.createOscillator(),gain=ctx.createGain(),tone=ctx.createOscillator(),tg=ctx.createGain();
+       osc.type='triangle';osc.frequency.value=hz;
+       gain.gain.setValueAtTime(.0001,t+i*.27);
+       gain.gain.exponentialRampToValueAtTime(.055,t+i*.27+.025);
+       gain.gain.exponentialRampToValueAtTime(.0001,t+i*.27+.23);
+       osc.connect(gain);gain.connect(ctx.destination);osc.start(t+i*.27);osc.stop(t+i*.27+.25);
+       tone.type='sine';tone.frequency.value=hz*2;
+       tg.gain.setValueAtTime(.0001,t+i*.27);tg.gain.exponentialRampToValueAtTime(.012,t+i*.27+.02);tg.gain.exponentialRampToValueAtTime(.0001,t+i*.27+.16);
+       tone.connect(tg);tg.connect(ctx.destination);tone.start(t+i*.27);tone.stop(t+i*.27+.18);
+     });
+     bass.forEach((hz,i)=>{
+       const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=hz;
+       const at=t+i*.47;g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.035,at+.04);g.gain.exponentialRampToValueAtTime(.0001,at+.38);
+       o.connect(g);g.connect(ctx.destination);o.start(at);o.stop(at+.4);
+     });
+   }
+   const attempt=ctx.resume();
+   if(attempt&&attempt.then) attempt.then(()=>{
+     if(ctx.state==='running'){audioStarted=true;phrase();setInterval(phrase,melody.length*270+900);}
+   }).catch(()=>{});
+ }
+ startBirthdayMusic();
+})();
+</script>
+
 </body></html>
