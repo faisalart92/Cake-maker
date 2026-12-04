@@ -43,8 +43,7 @@ if ($id !== '' && !$birthday) { http_response_code(404); }
  setInterval(floaty,420);for(let i=0;i<18;i++)setTimeout(floaty,i*120);
  function burst(){const x=Math.random()*innerWidth,y=Math.random()*innerHeight*.65;for(let i=0;i<24;i++){const s=document.createElement('i');s.className='spark';s.style.left=x+'px';s.style.top=y+'px';const a=Math.PI*2*i/24,r=55+Math.random()*65;s.style.setProperty('--x',Math.cos(a)*r+'px');s.style.setProperty('--y',Math.sin(a)*r+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),1300)}}
  setInterval(burst,2100);burst();
- // Attempt an original birthday melody immediately. Browsers may block sound until a user gesture.
- try{const C=window.AudioContext||window.webkitAudioContext;if(C){const ctx=new C();const notes=[523.25,523.25,587.33,523.25,698.46,659.25,523.25,523.25,587.33,523.25,783.99,698.46];let start=ctx.currentTime+.15;function play(){notes.forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,start+i*.34);g.gain.exponentialRampToValueAtTime(.075,start+i*.34+.025);g.gain.exponentialRampToValueAtTime(.0001,start+i*.34+.29);o.connect(g);g.connect(ctx.destination);o.start(start+i*.34);o.stop(start+i*.34+.31)});start+=notes.length*.34+1.1}if(ctx.state==='running'){play();setInterval(play,notes.length*340+1100)}else{ctx.resume().then(()=>{if(ctx.state==='running'){play();setInterval(play,notes.length*340+1100)}}).catch(()=>{});}}}catch(e){}
+
 })();
 </script>
 <?php else: ?>
