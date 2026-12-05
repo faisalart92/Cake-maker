@@ -169,4 +169,63 @@ body:has(.cake) .stars{letter-spacing:12px;color:#ffe1a3}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
 
+
+<style id="studio-signature">
+/* Signature edition — refined layout, depth, and responsive presentation */
+:root{--ink:#100817;--plum:#24102f;--rose:#f5a4c8;--gold:#f4d69a;--muted:#d8c9df}
+html{scroll-behavior:smooth}
+body{min-height:100svh;background:radial-gradient(ellipse at 50% -12%,#70417e 0%,transparent 43%),radial-gradient(ellipse at 4% 85%,#7b315c55 0%,transparent 35%),linear-gradient(145deg,#100817 0%,#1b1027 52%,#0d0915 100%);color:#fff}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background-image:radial-gradient(#fff 0.65px,transparent .65px);background-size:34px 34px;mask-image:linear-gradient(to bottom,#000,transparent 88%)}
+.wrap{width:min(1000px,92%);padding:clamp(22px,6vh,62px) 0 55px}
+.panel{position:relative;isolation:isolate;overflow:hidden;border:1px solid #fff2;border-radius:34px;background:linear-gradient(135deg,#ffffff16,#ffffff08 55%,#ffffff0a);box-shadow:0 34px 100px #05020c99,inset 0 1px #ffffff25;backdrop-filter:blur(24px)}
+.panel:before{content:"";position:absolute;z-index:-1;width:420px;height:420px;right:-210px;top:-260px;border-radius:50%;background:radial-gradient(circle,#f5a4c82c,transparent 68%);pointer-events:none}
+.eyebrow{font:700 10px/1.4 Inter,Arial,sans-serif;letter-spacing:4px;color:#f4d69a}
+.title{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-2px;line-height:1.04;font-size:clamp(48px,8vw,82px);background:linear-gradient(115deg,#fff 10%,#ffd9ec 52%,#f4d69a 92%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.sub{font:14px/1.85 Inter,Arial,sans-serif;color:#ddcfe5}
+body:has(form) .panel{padding:clamp(28px,6vw,68px);display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.88fr);column-gap:clamp(28px,5vw,70px);align-items:center}
+body:has(form) .eyebrow,body:has(form) .title,body:has(form) .sub{grid-column:1}
+body:has(form) .eyebrow{text-align:left;letter-spacing:3.5px}
+body:has(form) .eyebrow:before,body:has(form) .eyebrow:after{display:none}
+body:has(form) .title{text-align:left;font-size:clamp(52px,7vw,78px);margin:20px 0 16px}
+body:has(form) .sub{text-align:left;margin:0;max-width:390px;font-size:14px}
+body:has(form) form{grid-column:2;grid-row:1 / span 3;padding:26px;border:1px solid #ffffff20;border-radius:24px;background:linear-gradient(150deg,#11091dcc,#24142ccc);box-shadow:0 20px 50px #05020c55}
+body:has(form) .field{margin:0 0 18px}
+body:has(form) .field label{display:block;margin-bottom:9px;font:650 11px Inter,Arial,sans-serif;letter-spacing:.65px;text-transform:uppercase;color:#f3e4ee}
+body:has(form) .field input,body:has(form) .field textarea{width:100%;border:1px solid #ffffff25;border-radius:13px;background:#ffffff08;padding:14px 15px;font:14px Inter,Arial,sans-serif;color:#fff;transition:.2s}
+body:has(form) .field input:focus,body:has(form) .field textarea:focus{outline:none;border-color:#f5a4c8;box-shadow:0 0 0 4px #f5a4c81b;background:#ffffff0d}
+body:has(form) .field textarea{min-height:112px;line-height:1.6}
+body:has(form) .field input[type=file]{font-size:12px}
+body:has(form) .field input[type=file]::file-selector-button{border:0;border-radius:8px;background:#49304f;color:#ffe8f3;padding:9px 12px;margin-right:10px}
+body:has(form) .submit{width:100%;margin-top:4px;border:0;border-radius:13px;padding:16px 18px;background:linear-gradient(110deg,#f6a6cb,#f4d69a);color:#271226;font:750 12px Inter,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;box-shadow:0 12px 32px #ed8ab744;transition:transform .2s,box-shadow .2s}
+body:has(form) .submit:hover{transform:translateY(-2px);box-shadow:0 17px 40px #ed8ab766}
+body:has(form) .note{grid-column:2;text-align:center;margin:14px 0 0;font:11px/1.6 Inter,Arial,sans-serif;color:#bbaac7}
+body:has(form) .footer{margin-top:25px;font:10px Inter,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#bbaac7}
+body:has(.cake) .panel{padding:clamp(28px,6vw,70px);text-align:center}
+body:has(.cake) .eyebrow{letter-spacing:4px}
+body:has(.cake) .title{font-size:clamp(46px,8vw,82px);margin:20px auto 18px;max-width:850px}
+body:has(.cake) .photo{width:min(310px,75%);height:310px;max-height:70vw;border-radius:50%;object-fit:cover;border:5px solid #f8dce9;outline:1px solid #f4d69a88;outline-offset:8px;box-shadow:0 20px 60px #05020c99,0 0 55px #f5a4c833}
+body:has(.cake) .cake{margin:56px auto 40px;transform:scale(1.18);filter:drop-shadow(0 24px 24px #05020c88) drop-shadow(0 0 22px #f5a4c844)}
+body:has(.cake) .cake .body{background:linear-gradient(90deg,#a93e76 0%,#f38bb8 24%,#ffd1e2 52%,#e879aa 78%,#9c326c 100%);box-shadow:inset 0 -12px 0 #8f2e63,inset 0 8px 12px #fff5}
+body:has(.cake) .cake .top{background:radial-gradient(ellipse at 50% 35%,#fff9ee,#f8c9dc 72%);border:4px solid #fff2e8;box-shadow:inset 0 -6px 10px #d77da355}
+body:has(.cake) .cake .icing{background:#fff4e9;box-shadow:45px 8px #fff4e9,91px 0 #fff4e9}
+body:has(.cake) .wish{max-width:680px;margin:35px auto;font:clamp(19px,3vw,25px)/1.8 Georgia,serif;color:#fff0f6}
+body:has(.cake) .stars{font-size:18px;letter-spacing:15px;color:#f4d69a}
+body:has(.cake) .footer{margin-top:42px;font:10px Inter,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#c5b2d0}
+.float{filter:drop-shadow(0 4px 8px #f5a4c855)}
+@media(max-width:760px){
+ body:has(form) .panel{display:flex;flex-direction:column;align-items:stretch;padding:30px 23px;gap:0}
+ body:has(form) .eyebrow,body:has(form) .title,body:has(form) .sub,body:has(form) form,body:has(form) .note{width:100%;grid-column:auto;grid-row:auto}
+ body:has(form) .title{text-align:center;font-size:clamp(48px,12vw,68px);letter-spacing:-1.5px}
+ body:has(form) .eyebrow{text-align:center}
+ body:has(form) .sub{text-align:center;margin:0 auto 26px}
+ body:has(form) form{padding:20px 17px}
+ body:has(form) .note{margin-top:14px}
+ body:has(.cake) .panel{padding:35px 20px;border-radius:25px}
+ body:has(.cake) .title{font-size:clamp(42px,11vw,64px);letter-spacing:-1px}
+ body:has(.cake) .cake{transform:scale(.96);margin:42px auto 28px}
+ body:has(.cake) .photo{height:240px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+
 </body></html>
